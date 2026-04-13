@@ -1,5 +1,20 @@
 console.log("Hello world")
 
+const btn = document.querySelector("#btns");
+let rock = document.querySelector("#btnRock");
+let paper = document.querySelector("#btnPaper");
+let scissors = document.querySelector("#btnScissors");
+rock = rock.addEventListener("click", playRound);
+paper = paper.addEventListener("click", playRound);
+scissors = scissors.addEventListener("click", playRound);
+
+
+
+
+
+
+
+
 let humanScore = 0;
 let computerScore = 0;
 
@@ -22,6 +37,13 @@ function getComputerChoice(){
 }  }
 
 function getHumanChoice(){
+  
+   
+   
+   
+   
+   
+   
    let answer = prompt("Rock...Paper...Scissors...Shoot!"," ");
    answer = answer.toLowerCase(); 
    return answer;
@@ -51,6 +73,15 @@ function playRound(humanSelection, computerSelection){
 
 }
 
+
+
+
+
+
+
+
+
+/*
 function playGame(){
     
     for(let i = 1; i <= 5; i++){
@@ -65,3 +96,4 @@ function playGame(){
         console.log("Oh no you lost.....")
     }
 }
+*/
