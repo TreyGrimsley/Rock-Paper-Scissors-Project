@@ -4,9 +4,13 @@ const btn = document.querySelector("#btns");
 let rock = document.querySelector("#btnRock");
 let paper = document.querySelector("#btnPaper");
 let scissors = document.querySelector("#btnScissors");
-rock = rock.addEventListener("click", playRound);
-paper = paper.addEventListener("click", playRound);
-scissors = scissors.addEventListener("click", playRound);
+const gameOutcome = document.querySelector("#gameOutcome");
+
+const scoreBoard = document.createElement("div");
+const humanWins = document.createElement("p");
+const computerWins = document.createElement("p");
+
+const tiedGame = document.createElement("p")
 
 
 
@@ -15,67 +19,82 @@ scissors = scissors.addEventListener("click", playRound);
 
 
 
-let humanScore = 0;
-let computerScore = 0;
+
+var noScore = 0
+var humanScore = 0;
+var computerScore = 0;
 
 function getComputerChoice(){
 
    if (rndmNum = Math.floor(Math.random() * 3) + 1){
         if (rndmNum === 1){
-        str = "rock";
+        str = "Rock";
         return str;
      }
         else if(rndmNum === 2){
-        str = "paper";
+        str = "Paper";
         return str;
     }
         else{
-        str = "scissors";
+        str = "Scissors";
         return str;
     }
        
 }  }
 
-function getHumanChoice(){
-  
-   
-   
-   
-   
-   
-   
-   let answer = prompt("Rock...Paper...Scissors...Shoot!"," ");
-   answer = answer.toLowerCase(); 
-   return answer;
-}
+
+rock.addEventListener('click', () => {
+         playRound("Rock", getComputerChoice())
+         
+     });
+    
+
+paper.addEventListener('click', () => {
+         playRound("Paper", getComputerChoice())
+         
+     });
+
+scissors.addEventListener('click', () => {
+         playRound("Scissors", getComputerChoice())
+         
+     });
+
 
 function playRound(humanSelection, computerSelection){
-    var humanSelection = getHumanChoice();
-    var computerSelection = getComputerChoice();
-    if(humanSelection === computerSelection){
-        
-        console.log("Its a tie. Nobody wins!")
-        
+    
+    if(humanSelection === computerSelection)
+    {
+        tiedGame.textContent = "Tied Game: " + ++noScore;
+       gameOutcome.textContent = "Its a tie..." + humanSelection + " doesn't hurt " + computerSelection;
     }
     else if
         (
-        humanSelection === "rock" && computerSelection === "scissors" ||
-        humanSelection === "scissors" && computerSelection === "paper" ||
-        humanSelection === "paper" && computerSelection === "rock"
+        humanSelection === "Rock" && computerSelection === "Scissors" ||
+        humanSelection === "Scissors" && computerSelection === "Paper" ||
+        humanSelection === "Paper" && computerSelection === "Rock"
         ){
             humanScore++;
-            console.log("You win! " + humanSelection + " beats " + computerSelection);
+            humanWins.textContent = "Human Score: " + humanScore;
+            gameOutcome.textContent = "You win! " + humanSelection + " beats " + computerSelection;
         }
     else{
+        
         computerScore++;
-        console.log("You lose! " + computerSelection + " beats " + humanSelection)
+        computerWins.textContent = "Computer Score: " + computerScore;
+        gameOutcome.textContent = "You lose! " + computerSelection + " beats " + humanSelection
     }
 
 }
 
 
+  
 
 
+document.body.appendChild(gameOutcome);
+document.body.appendChild(scoreBoard);
+scoreBoard.appendChild(humanWins);
+scoreBoard.appendChild(computerWins);
+scoreBoard.appendChild(tiedGame);
 
 
 
