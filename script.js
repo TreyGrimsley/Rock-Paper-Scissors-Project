@@ -4,7 +4,8 @@ const btn = document.querySelector("#btns");
 let rock = document.querySelector("#btnRock");
 let paper = document.querySelector("#btnPaper");
 let scissors = document.querySelector("#btnScissors");
-const gameOutcome = document.querySelector("#gameOutcome");
+const roundOutcome = document.querySelector("#roundOutcome");
+const gameOver = document.querySelector("#gameOver")
 
 const scoreBoard = document.createElement("div");
 const humanWins = document.createElement("p");
@@ -65,7 +66,7 @@ function playRound(humanSelection, computerSelection){
     if(humanSelection === computerSelection)
     {
         tiedGame.textContent = "Tied Game: " + ++noScore;
-       gameOutcome.textContent = "Its a tie..." + humanSelection + " doesn't hurt " + computerSelection;
+       roundOutcome.textContent = "Its a tie..." + humanSelection + " doesn't hurt " + computerSelection;
     }
     else if
         (
@@ -75,22 +76,37 @@ function playRound(humanSelection, computerSelection){
         ){
             humanScore++;
             humanWins.textContent = "Human Score: " + humanScore;
-            gameOutcome.textContent = "You win! " + humanSelection + " beats " + computerSelection;
+            roundOutcome.textContent = "You win this round! " + humanSelection + " beats " + computerSelection;
         }
     else{
-        
         computerScore++;
         computerWins.textContent = "Computer Score: " + computerScore;
-        gameOutcome.textContent = "You lose! " + computerSelection + " beats " + humanSelection
+        roundOutcome.textContent = "You lose this round! " + computerSelection + " beats " + humanSelection
     }
+        if(computerScore === 5){
+            gameOver.textContent = "You lost... " + "Try again!"
+            setTimeout(function() {location.reload();}, 3000);
+            
+        }
+        else if(humanScore === 5){
+            gameOver.textContent = "Congatulations! " + "You finally won!"
+            setTimeout(function() {location.reload();}, 3000);
+            
+        }
+        else if(noScore === 5){
+            gameOver.textContent = "Its a draw." + " You'll win one day!"
+            setTimeout(function() {location.reload();}, 3000);
+            
+        }
+        
 
 }
 
 
   
 
-
-document.body.appendChild(gameOutcome);
+document.body.appendChild(gameOver);
+document.body.appendChild(roundOutcome);
 document.body.appendChild(scoreBoard);
 scoreBoard.appendChild(humanWins);
 scoreBoard.appendChild(computerWins);
